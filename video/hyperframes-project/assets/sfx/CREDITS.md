@@ -33,3 +33,14 @@ All files are distributed under the [Pixabay Content License](https://pixabay.co
 - Redistribution as part of derivative works (such as videos rendered with HyperFrames)
 
 without any attribution requirement.
+
+## Openverse / Freesound (CC0 – public domain, no attribution required)
+
+- `crickets.mp3` – "Crickets chirping loop" by Patrick_Corra – https://freesound.org/s/633196/
+- `piano-sting.mp3` – "Piano Cord.wav" by ecfike – https://freesound.org/s/183500/
+- `clown-honk.mp3` – "Clown Horn (Single Honk).wav" by Gimp_Revival – https://freesound.org/s/588570/
+- `drumroll.mp3` – "drum roll" by owowowwo – https://freesound.org/s/197763/
+- `crowd-cheer.mp3` – "Short Crowd Cheer 2.flac" by qubodup – https://freesound.org/s/182572/
+- `kids-wow.mp3` – "Kids Say 'Wow'" by NicknameLarry – https://freesound.org/s/487519/
+- `record-scratch.mp3` – "Record Scratch #4" by musicvision31 – https://freesound.org/s/431777/
+- `boing.mp3` – "Boing Spring Mouth harp downward 1.wav" by pan14 – https://freesound.org/s/334031/

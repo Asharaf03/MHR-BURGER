@@ -133,7 +133,7 @@ write('hours.html',scene('hours',hours_css,hours_body,hours_js))
 
 # ---------------- MENU (over sauce b-roll) ----------------
 M0=s(64)-0.1; M1=SEG[8]+0.95
-items=[('AYAM CRISPY',s(72)),('KAMBING',s(76)),('BIG BAG',s(81))]
+items=[('AYAM CRISPY',s(72)),('KAMBING',s(76)),('BIG MAC',s(81))]
 rows=''.join(f"""      <div id="mn-r{k}" class="mrow" style="top:{720+k*146}px"><div class="num">{k+1}</div><div class="mt"><span class="rj">ROTI JOHN</span> <span class="nm">{n}</span></div></div>
 """ for k,(n,_) in enumerate(items))
 menu_body=f"""    <div id="mn-scrim"></div>
@@ -289,16 +289,16 @@ def host(cid,st,en,track,kind='graphics',z=10):
     return f'      <div id="{cid}" data-composition-id="{cid}" data-composition-src="compositions/{cid}.html" data-start="{st:.3f}" data-duration="{en-st:.3f}" data-track-index="{track}" data-track-kind="{kind}" data-width="1080" data-height="1920" style="z-index:{z}"></div>'
 SAU0=s(64)-0.1; SAU1=SEG[8]+0.95
 sfx=[]  # (id,file,visual_time,peak,vol,media_start)
-DUR={'click-soft.mp3':0.366,'click.mp3':0.366,'impact-bass-1.mp3':2.116,'impact-bass-2.mp3':2.592,'pop.mp3':0.72,'sparkle.mp3':1.802,'whoosh-cinematic.mp3':5.544,'whoosh-short.mp3':0.575,'whoosh.mp3':0.575}
+DUR={'crickets.mp3':4.075,'piano-sting.mp3':1.776,'clown-honk.mp3':1.632,'drumroll.mp3':1.75,'crowd-cheer.mp3':7.728,'kids-wow.mp3':1.541,'record-scratch.mp3':1.92,'boing.mp3':0.81,'click-soft.mp3':0.366,'click.mp3':0.366,'impact-bass-1.mp3':2.116,'impact-bass-2.mp3':2.592,'pop.mp3':0.72,'sparkle.mp3':1.802,'whoosh-cinematic.mp3':5.544,'whoosh-short.mp3':0.575,'whoosh.mp3':0.575}
 lanes=[]
-def fx(id,f,t,peak,vol,ms=0.0):
-    st=max(0,t-peak+ms+1/30); du=DUR[f]-ms
+def fx(id,f,t,peak,vol,ms=0.0,du=None,fade=0):
+    st=max(0,t-peak+ms+1/30); du=(DUR[f]-ms) if du is None else du
     if f=='whoosh-cinematic.mp3': du=min(du,2.0)
     ln=0
     while ln<len(lanes) and lanes[ln]>st: ln+=1
     if ln==len(lanes): lanes.append(0)
     lanes[ln]=st+du
-    sfx.append(f'      <audio id="{id}" class="clip" src="assets/sfx/{f}" data-start="{st:.3f}" data-duration="{du:.3f}" data-media-start="{ms:.3f}" data-track-index="{6+ln}" data-volume="{vol}"></audio>')
+    sfx.append(f'      <audio id="{id}" class="clip" src="assets/sfx/{f}" data-start="{st:.3f}" data-duration="{du:.3f}" data-media-start="{ms:.3f}" data-track-index="{6+ln}" data-volume="{vol}"'+(f' data-fade-out="{fade}"' if fade else '')+'></audio>')
 fx('fx-hook-hit','impact-bass-1.mp3',0.07,0.073,0.3,0.04)
 fx('fx-viral','whoosh-short.mp3',s(194),0.162,0.45)
 fx('fx-jelebu','pop.mp3',s(201)+0.05,0.12,0.7)
@@ -312,11 +312,58 @@ fx('fx-hr2','click-soft.mp3',s(54)+0.12,0.073,0.9)
 fx('fx-saucein','whoosh-short.mp3',SAU0+0.12,0.162,0.4)
 for k,(_,t) in enumerate(items): fx(f'fx-menu{k}',['pop.mp3','click-soft.mp3','pop.mp3'][k],t+0.15,[0.12,0.073,0.12][k],[0.6,0.9,0.6][k])
 fx('fx-sauceout','whoosh.mp3',SAU1-0.15,0.162,0.4)
-fx('fx-park','pop.mp3',P0+0.35,0.12,0.7)
+fx('fx-park','boing.mp3',P0+0.3,0.04,2.6)
+fx('fx-wow','kids-wow.mp3',s(135)+0.05,0.342,1.2)
 fx('fx-share1','click.mp3',S0+p1+0.05,0.073,0.9)
 fx('fx-share2','click.mp3',S0+p2+0.05,0.073,0.9)
 fx('fx-endwhip','whoosh.mp3',E0+0.15,0.162,0.45)
 fx('fx-endhit','impact-bass-2.mp3',E0+jl+0.2,1.986,0.22)
+# ---------------- FUNNY BEATS ----------------
+A0,A1=SEG[2],SEG[3]            # "mana orang Jelebu?"  -> CCTV
+B0,B1=s(31)-0.04,SEG[4]        # "sebab apa?"          -> dramatic B&W
+C0=s(62)                        # "tunggu apa lagi?"   -> shake + honk
+X0,X1=SEG[9],SEG[10]           # "aku datang!"         -> epic glow
+fx('fx-scratch','record-scratch.mp3',A0+0.02,0.75,0.3,0.6)
+fx('fx-crickets','crickets.mp3',A0+0.35,0.0,0.45,0.0,du=A1-A0-0.1,fade=0.3)
+fx('fx-piano','piano-sting.mp3',B0+0.04,0.051,2.4)
+fx('fx-honk','clown-honk.mp3',s(63),0.31,1.6)
+fx('fx-drum','drumroll.mp3',X0-0.02,1.70,0.35,0.0)
+fx('fx-cheer','crowd-cheer.mp3',X0+0.05,0.0,0.4,1.4,du=1.7,fade=0.6)
+cctv_body="""    <div id="cc-frame"></div>
+    <div id="cc-rec"><span id="cc-dot"></span>REC</div>
+    <div id="cc-cam">CAM 01 · JELEBU</div>
+    <div id="cc-find">MENCARI ORANG JELEBU...</div>"""
+cctv_css="""    #cc-frame{position:absolute;left:120px;top:540px;width:768px;height:860px;border:5px solid rgba(255,255,255,.85);border-radius:10px}
+    #cc-rec{position:absolute;left:150px;top:565px;font-family:'PoppinsMHR';font-weight:800;font-size:44px;color:#fff;text-shadow:0 2px 6px #000}
+    #cc-dot{display:inline-block;width:30px;height:30px;border-radius:50%;background:#ff2b2b;margin-right:14px;vertical-align:2px}
+    #cc-cam{position:absolute;left:150px;top:1330px;font-weight:800;font-size:34px;color:#fff;text-shadow:0 2px 6px #000}
+    #cc-time{position:absolute;left:540px;top:1330px;width:320px;text-align:right;font-weight:600;font-size:34px;color:#fff;text-shadow:0 2px 6px #000}
+    #cc-find{position:absolute;left:120px;top:1190px;width:768px;text-align:center;font-weight:900;font-size:50px;color:#7CFF6B;text-shadow:0 3px 10px #000}"""
+AD=A1-A0
+cctv_js=f"""    tl.fromTo('#cc-frame',{{scale:1.15,opacity:0}},{{scale:1,opacity:1,duration:0.18,ease:'power4.out'}},0);
+    tl.fromTo(['#cc-rec','#cc-cam'],{{opacity:0}},{{opacity:1,duration:0.1}},0.05);
+    tl.fromTo('#cc-dot',{{opacity:1}},{{opacity:0.1,duration:0.25,ease:'steps(1)',repeat:3,yoyo:true}},0.1);
+    tl.fromTo('#cc-find',{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.2,ease:'expo.out'}},0.04);"""
+write('cctv.html',scene('cctv',cctv_css,cctv_body,cctv_js))
+q_body="""    <div id="q1" class="q" style="left:190px;top:600px">?</div>
+    <div id="q2" class="q" style="left:470px;top:520px;font-size:230px">?</div>
+    <div id="q3" class="q" style="left:740px;top:620px">?</div>"""
+q_css="""    .q{position:absolute;font-weight:900;font-size:180px;color:var(--yellow);text-shadow:0 8px 0 #000,0 0 30px rgba(0,0,0,.6)}"""
+BD=B1-B0
+q_js="".join(f"""    tl.fromTo('#q{k+1}',{{scale:0,rotation:{r}}},{{scale:1,rotation:{r//3},duration:0.3,ease:'back.out(3)'}},{0.08+k*0.09:.2f});
+""" for k,r in enumerate([-40,10,40]))
+write('dramatic.html',scene('dramatic',q_css,q_body,q_js))
+lines=''.join(f'<rect x="537" y="-240" width="{6+(k%3)*5}" height="900" fill="#0D1440" opacity="{0.22+0.1*(k%3)}" transform="rotate({k*360/36} 540 960)"/>' for k in range(36))
+sp_body=f"""    <div id="sp-flash"></div>
+    <svg id="sp-lines" width="1080" height="1920" viewBox="0 0 1080 1920" style="position:absolute;left:0;top:0">{lines}</svg>"""
+sp_css="""    #sp-flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:#fff}
+    #sp-lines{transform-origin:540px 960px}"""
+DD2=X1-X0
+sp_js=f"""    tl.fromTo('#sp-flash',{{opacity:0.85}},{{opacity:0,duration:0.25,ease:'power2.out'}},0);
+    tl.fromTo('#sp-lines',{{opacity:0,scale:1.6,rotation:0}},{{opacity:1,scale:1,rotation:8,duration:0.3,ease:'expo.out'}},0);
+    tl.to('#sp-lines',{{rotation:20,duration:{DD2-0.45:.2f},ease:'none'}},0.3);
+    tl.to('#sp-lines',{{opacity:0,duration:0.15}},{DD2-0.15:.2f});"""
+write('speedlines.html',scene('speedlines',sp_css,sp_body,sp_js))
 zoom=[]
 for k,t in enumerate(SEG):
     sc=1.0 if k%2==1 else 1.14
@@ -341,6 +388,9 @@ root=f"""<!doctype html>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{END}" data-width="1080" data-height="1920">
       <div id="cam" class="full" style="z-index:1">
         <video id="host" class="clip" src="assets/video/host.mp4" data-start="0" data-duration="{HOST:.3f}" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+        <video id="fx-cctv" class="clip" src="assets/video/host.mp4" data-start="{A0:.3f}" data-duration="{A1-A0:.3f}" data-media-start="{A0:.3f}" data-track-index="1" muted playsinline style="z-index:2"></video>
+        <video id="fx-drama" class="clip" src="assets/video/host.mp4" data-start="{B0:.3f}" data-duration="{B1-B0:.3f}" data-media-start="{B0:.3f}" data-track-index="1" muted playsinline style="z-index:2"></video>
+        <video id="fx-epic" class="clip" src="assets/video/host.mp4" data-start="{X0:.3f}" data-duration="{X1-X0:.3f}" data-media-start="{X0:.3f}" data-track-index="1" muted playsinline style="z-index:2"></video>
       </div>
       <div id="cheese-wrap" class="full" style="z-index:2">
         <video id="cheese" class="clip" src="assets/video/cheese.mp4" data-start="0" data-duration="5.900" data-media-start="1.0" data-track-index="1" muted playsinline></video>
@@ -356,6 +406,9 @@ root=f"""<!doctype html>
       <div id="logo-wrap" style="position:absolute;left:858px;top:112px;width:190px;z-index:16">
         <img id="logo" class="clip" src="assets/mhr-logo.png" alt="MHR Burger" data-start="0" data-duration="{E0:.3f}" data-track-index="5" style="position:relative;width:190px;height:auto">
       </div>
+{host('cctv',A0,A1,3,z=11)}
+{host('dramatic',B0,B1,3,z=11)}
+{host('speedlines',X0,X1,3,z=11)}
 {host('hook',0,5.9,2)}
 {host('location',L0,L1,2)}
 {host('dates',D0,D1,2)}
@@ -377,6 +430,13 @@ root=f"""<!doctype html>
 {chr(10).join(zoom)}
       tl.fromTo('#logo-wrap',{{scale:0.4,rotation:-12,opacity:0}},{{scale:1,rotation:0,opacity:1,duration:0.5,ease:'back.out(2)'}},0.25);
       tl.set('#cut-wrap',{{opacity:0}},0);
+      tl.set('#cut-wrap',{{opacity:0}},{A0:.3f}); tl.set('#cut-wrap',{{opacity:1}},{A1:.3f});
+      tl.set('#cut-wrap',{{opacity:0}},{B0:.3f}); tl.set('#cut-wrap',{{opacity:1}},{B1:.3f});
+      tl.set('#cut-wrap',{{opacity:0}},{X0:.3f}); tl.set('#cut-wrap',{{opacity:1}},{X1:.3f});
+      tl.fromTo(['#cam','#cam2'],{{scale:1.0}},{{scale:1.42,duration:0.22,ease:'expo.out'}},{B0:.3f});
+      tl.fromTo(['#cam','#cam2'],{{scale:1.0}},{{scale:1.22,duration:0.3,ease:'expo.out'}},{X0:.3f});
+      tl.fromTo(['#cam','#cam2'],{{x:0}},{{x:22,duration:0.05,ease:'none',repeat:7,yoyo:true}},{C0:.3f});
+      tl.set(['#cam','#cam2'],{{x:0}},{C0+0.4:.3f});
       tl.set('#cut-wrap',{{opacity:1}},5.86);
       tl.set('#cut-wrap',{{opacity:0}},{SAU0:.3f});
       tl.set('#cut-wrap',{{opacity:1}},{SAU1:.3f});
@@ -387,3 +447,13 @@ root=f"""<!doctype html>
 """
 open(os.path.join(OUT,'index.html'),'w').write(root)
 print('ok',HOST,SEG)
+
+# ---------------- grading on the funny-beat clips (via HyperFrames media-treatment) ----------------
+import subprocess
+HF='/root/.claude/skills/hyperframes/scripts/plugin-cli.mjs'
+GR={'#fx-cctv':'{"adjust":{"saturation":-0.85,"contrast":0.25},"effects":{"scanlines":0.45,"scanlineCount":0.17,"scanlineSoftness":1,"crtCurvature":0.25},"details":{"vignette":0.35,"grain":0.3}}',
+    '#fx-drama':'{"adjust":{"saturation":-1,"contrast":0.5,"exposure":-0.08},"details":{"vignette":0.65,"grain":0.25}}',
+    '#fx-epic':'{"adjust":{"saturation":0.5,"contrast":0.3,"exposure":-0.15,"highlights":-0.4,"temperature":0.12},"effects":{"chromaticAberration":0.3,"bloom":0.25,"bloomRadius":10},"details":{"vignette":0.45}}'}
+for sel,g in GR.items():
+    subprocess.run(['node',HF,'media-treatment','--selector',sel,'--grading',g,'--apply','--json'],cwd=OUT,check=True,capture_output=True)
+print('graded')
