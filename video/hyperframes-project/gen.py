@@ -69,7 +69,7 @@ CARD="""    .card{position:absolute;left:120px;width:768px;background:rgba(255,2
 
 # ---------------- LOCATION (start at Stadium) ----------------
 L0=s(11)-0.1; L1=SEG[2]-0.05  # until 'mana orang' cut
-loc_body="""    <div id="lc-card" class="card" style="top:560px;height:270px">
+loc_body="""    <div id="lc-card" class="card" style="top:680px;height:270px">
       <div id="lc-pin"><svg width="96" height="120" viewBox="0 0 96 120"><path d="M48 0C21.5 0 0 21.3 0 47.6 0 83.3 48 120 48 120s48-36.7 48-72.4C96 21.3 74.5 0 48 0z" fill="#2340C8"/><circle cx="48" cy="46" r="18" fill="#fff"/></svg></div>
       <div id="lc-t1">Stadium Majlis<br>Daerah Jelebu</div>
       <div id="lc-t2">Kuala Klawang, Negeri Sembilan</div>
@@ -93,8 +93,8 @@ tiles=''.join(f"""      <div id="dt-t{k}" class="tile" style="left:{129+k*260}px
 """ for k,n in enumerate(['11','12','13']))
 dates_body=f"""    <div id="dt-lab" class="lab">HARI BULAN</div>
 {tiles}"""
-dates_css="""    .lab{position:absolute;left:120px;width:768px;top:480px;text-align:center;font-weight:800;font-size:40px;letter-spacing:.2em;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.6)}
-    .tile{position:absolute;top:545px;width:230px;height:250px;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);text-align:center}
+dates_css="""    .lab{position:absolute;left:120px;width:768px;top:510px;text-align:center;font-weight:800;font-size:40px;letter-spacing:.2em;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.6)}
+    .tile{position:absolute;top:575px;width:230px;height:250px;border-radius:30px;background:#fff;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);text-align:center}
     .tile .tm{background:var(--blue);color:#fff;font-weight:800;font-size:38px;letter-spacing:.12em;height:70px;line-height:76px}
     .tile .tn{font-weight:900;font-size:130px;line-height:182px;color:var(--navy)}"""
 DD=D1-D0
@@ -105,7 +105,7 @@ write('dates.html',scene('dates',dates_css,dates_body,dates_js))
 
 # ---------------- HOURS ----------------
 H0=s(50)-0.2; H1=SEG[6]-0.05
-hours_body="""    <div id="hr-card" class="card" style="top:500px;height:310px">
+hours_body="""    <div id="hr-card" class="card" style="top:530px;height:310px">
       <div id="hr-clock"><svg width="104" height="104" viewBox="0 0 150 150"><circle cx="75" cy="75" r="68" fill="#2340C8"/><circle cx="75" cy="75" r="56" fill="#fff"/>
         <g id="hr-hand-h"><rect x="71" y="40" width="8" height="38" rx="4" fill="#12226E"/></g>
         <g id="hr-hand-m"><rect x="72" y="26" width="6" height="52" rx="3" fill="#FFC531"/></g><circle cx="75" cy="75" r="7" fill="#12226E"/></svg></div>
@@ -161,11 +161,11 @@ write('menu.html',scene('menu',menu_css,menu_body,menu_js))
 # ---------------- PARKING ----------------
 P0=s(135)-0.1; P1=SEG[12]-0.05
 park_body="""    <div id="pk-wrap"><div id="pk-p">P</div><div id="pk-txt" data-layout-allow-overlap><div class="a">TAPAK</div><div class="b">SUPER BESAR!</div></div></div>"""
-park_css="""    #pk-wrap{position:absolute;left:130px;top:600px;width:748px;height:220px;border-radius:34px;background:var(--yellow);box-shadow:0 18px 40px rgba(0,0,0,.35);border:6px solid #fff}
+park_css="""    #pk-wrap{position:absolute;left:130px;top:690px;width:748px;height:220px;border-radius:34px;background:var(--yellow);box-shadow:0 18px 40px rgba(0,0,0,.35);border:6px solid #fff}
     #pk-p{position:absolute;left:28px;top:24px;width:160px;height:160px;border-radius:28px;background:var(--blue);color:#fff;font-weight:900;font-size:130px;line-height:176px;text-align:center}
     #pk-txt{position:absolute;left:214px;top:36px;color:var(--ink)}
     #pk-txt .a{font-weight:800;font-size:44px;line-height:1.15;letter-spacing:.14em}
-    #pk-txt .b{font-weight:900;font-size:62px;line-height:1.05}"""
+    #pk-txt .b{font-weight:900;font-size:56px;line-height:1.05}"""
 PD=P1-P0
 park_js=f"""    tl.fromTo('#pk-wrap',{{scale:0.3,rotation:-14,opacity:0}},{{scale:1,rotation:-4,opacity:1,duration:0.5,ease:'back.out(1.8)'}},0.1);
     tl.fromTo('#pk-p',{{rotation:-90,scale:0}},{{rotation:0,scale:1,duration:0.45,ease:'back.out(2)'}},0.25);
@@ -319,7 +319,7 @@ fx('fx-endhit','impact-bass-2.mp3',E0+jl+0.2,1.986,0.22)
 zoom=[]
 for k,t in enumerate(SEG):
     sc=1.0 if k%2==1 else 1.14
-    zoom.append(f"      tl.set('#cam',{{scale:{sc}}},{t:.3f});")
+    zoom.append(f"      tl.set(['#cam','#cam2'],{{scale:{sc}}},{t:.3f});")
 root=f"""<!doctype html>
 <html lang="ms">
   <head>
@@ -333,7 +333,7 @@ root=f"""<!doctype html>
       #root {{ position:relative; width:1080px; height:1920px; overflow:hidden; font-family:'PoppinsMHR',Poppins,sans-serif; }}
       .full {{ position:absolute; left:0; top:0; width:1080px; height:1920px; }}
       .full video {{ position:absolute; left:0; top:0; width:1080px; height:1920px; object-fit:cover; }}
-      #cam {{ transform-origin:50% 52%; }}
+      #cam, #cam2 {{ transform-origin:50% 52%; }}
     </style>
   </head>
   <body>
@@ -347,13 +347,18 @@ root=f"""<!doctype html>
       <div id="sauce-wrap" class="full" style="z-index:3">
         <video id="sauce" class="clip" src="assets/video/sauce.mp4" data-start="{SAU0:.3f}" data-duration="{SAU1-SAU0:.3f}" data-media-start="5.5" data-track-index="1" muted playsinline></video>
       </div>
+      <div id="cut-wrap" class="full" style="z-index:12">
+        <div id="cam2" class="full">
+          <video id="hostcut" class="clip" src="assets/video/host_cut.webm" data-start="0" data-duration="{HOST:.3f}" data-media-start="0" data-track-index="4" muted playsinline data-layout-allow-occlusion></video>
+        </div>
+      </div>
 {host('hook',0,5.9,2)}
 {host('location',L0,L1,2)}
 {host('dates',D0,D1,2)}
 {host('hours',H0,H1,2)}
 {host('menu',M0,M1,2)}
 {host('parking',P0,P1,2)}
-{host('share',S0,S1,2)}
+{host('share',S0,S1,2,z=13)}
 {host('endcard',E0,END,2,z=20)}
 {host('captions',0,END,3,'captions',z=15)}
 {chr(10).join(sfx)}
@@ -366,6 +371,10 @@ root=f"""<!doctype html>
       tl.fromTo('#sauce-wrap',{{xPercent:100}},{{xPercent:0,duration:0.35,ease:'power3.out'}},{SAU0:.3f});
       tl.to('#sauce-wrap',{{xPercent:-100,duration:0.3,ease:'power3.in'}},{SAU1-0.3:.3f});
 {chr(10).join(zoom)}
+      tl.set('#cut-wrap',{{opacity:0}},0);
+      tl.set('#cut-wrap',{{opacity:1}},5.86);
+      tl.set('#cut-wrap',{{opacity:0}},{SAU0:.3f});
+      tl.set('#cut-wrap',{{opacity:1}},{SAU1:.3f});
       window.__timelines["main"] = tl;
     </script>
   </body>
