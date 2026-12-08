@@ -328,7 +328,7 @@ fx('fx-crickets','crickets.mp3',A0+0.35,0.0,0.45,0.0,du=A1-A0-0.1,fade=0.3)
 fx('fx-piano','piano-sting.mp3',B0+0.04,0.051,2.4)
 fx('fx-honk','clown-honk.mp3',s(63),0.31,1.6)
 fx('fx-drum','drumroll.mp3',X0-0.02,1.70,0.35,0.0)
-fx('fx-cheer','crowd-cheer.mp3',X0+0.05,0.0,0.4,1.4,du=1.7,fade=0.6)
+fx('fx-cheer','crowd-cheer.mp3',X0+0.05,1.4,0.45,1.4,du=1.9,fade=0.6)
 cctv_body="""    <div id="cc-frame"></div>
     <div id="cc-rec"><span id="cc-dot"></span>REC</div>
     <div id="cc-cam">CAM 01 · JELEBU</div>
