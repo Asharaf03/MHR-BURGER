@@ -133,7 +133,7 @@ write('hours.html',scene('hours',hours_css,hours_body,hours_js))
 
 # ---------------- MENU (over sauce b-roll) ----------------
 M0=s(64)-0.1; M1=SEG[8]+0.95
-items=[('ANTI-SPIN',s(72)),('KAMBING',s(76)),('BIG BAG',s(81))]
+items=[('AYAM CRISPY',s(72)),('KAMBING',s(76)),('BIG BAG',s(81))]
 rows=''.join(f"""      <div id="mn-r{k}" class="mrow" style="top:{720+k*146}px"><div class="num">{k+1}</div><div class="mt"><span class="rj">ROTI JOHN</span> <span class="nm">{n}</span></div></div>
 """ for k,(n,_) in enumerate(items))
 menu_body=f"""    <div id="mn-scrim"></div>
@@ -175,8 +175,8 @@ write('parking.html',scene('parking',park_css,park_body,park_js))
 # ---------------- SHARE ----------------
 S0=s(162)-0.15; S1=SEG[15]-0.05
 share_body="""    <div id="sh-btn"><div id="sh-press"><svg id="sh-ic" width="96" height="96" viewBox="0 0 24 24"><path fill="#fff" d="M14 4v4C7 9 4 14 3 19c2.5-3.5 6-5.1 11-5.1V18l7-7-7-7z"/></svg><span>SHARE</span></div></div>
-    <div id="sh-sub">ramai-ramai!</div>"""
-share_css="""    #sh-btn{position:absolute;left:184px;top:600px;width:640px;height:200px}
+"""
+share_css="""    #sh-btn{position:absolute;left:184px;top:610px;width:640px;height:200px}
     #sh-press{position:absolute;inset:0;border-radius:100px;background:var(--blue);box-shadow:0 18px 40px rgba(0,0,0,.4);border:6px solid #fff;color:#fff;font-weight:900;font-size:110px;line-height:206px;text-align:center}
     #sh-ic{position:absolute;left:60px;top:50px}
     #sh-press span{margin-left:100px}
@@ -185,12 +185,13 @@ SD=S1-S0
 p1=s(163)-S0; p2=s(171)-S0
 share_js=f"""    tl.fromTo('#sh-btn',{{scale:0.3,opacity:0}},{{scale:1,opacity:1,duration:0.45,ease:'back.out(1.7)'}},0);
     tl.set('#sh-press',{{scale:1}},0);
+    tl.set('#sh-btn',{{y:0}},0);
+    tl.set('#sh-btn',{{y:-80}},{SEG[14]-S0:.3f});
     tl.to('#sh-press',{{scale:0.9,duration:0.08,ease:'power2.in'}},{p1:.3f});
     tl.to('#sh-press',{{scale:1,duration:0.3,ease:'back.out(3)'}},{p1+0.08:.3f});
     tl.to('#sh-press',{{scale:0.9,duration:0.08,ease:'power2.in'}},{p2:.3f});
     tl.to('#sh-press',{{scale:1,duration:0.3,ease:'back.out(3)'}},{p2+0.08:.3f});
-    tl.fromTo('#sh-sub',{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.35,ease:'expo.out'}},{s(172)-S0:.3f});
-    tl.to(['#sh-btn','#sh-sub'],{{y:-80,opacity:0,duration:0.22,ease:'power3.in',stagger:0.04}},{SD-0.3:.3f});"""
+    tl.to('#sh-btn',{{scale:0.6,opacity:0,duration:0.22,ease:'power3.in'}},{SD-0.3:.3f});"""
 write('share.html',scene('share',share_css,share_body,share_js))
 
 # ---------------- END CARD ----------------
@@ -202,7 +203,7 @@ end_body="""    <div id="ec-bg"></div>
     <div id="ec-d" class="er" style="top:735px">11 – 13 <small>DISEMBER</small></div>
     <div id="ec-h" class="er" style="top:850px">3 PTG – 10 MLM</div>
     <div id="ec-v" class="er" style="top:950px">Stadium Majlis Daerah Jelebu<br>Kuala Klawang</div>
-    <div id="ec-b" class="er" style="top:1080px"><span>MHR BURGER</span><br>ROTI JOHN VIRAL N9</div>"""
+    <div id="ec-b" class="er" style="top:1040px"><img src="assets/mhr-logo.png" alt="MHR Burger" style="width:270px;height:auto"></div>"""
 end_css="""    #ec-bg{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(120% 70% at 50% 40%,#ffffff 0%,#eef1fb 60%,#d9def2 100%)}
     .er{position:absolute;left:120px;width:768px;text-align:center}
     #ec-s{font-weight:600;font-size:52px;color:#3b4366}
@@ -221,7 +222,7 @@ end_js=f"""    tl.fromTo('#ec-bg',{{yPercent:100}},{{yPercent:0,duration:0.4,eas
     tl.fromTo('#ec-d',{{y:40,opacity:0}},{{y:0,opacity:1,duration:0.45,ease:'expo.out'}},0.75);
     tl.fromTo('#ec-h',{{y:40,opacity:0}},{{y:0,opacity:1,duration:0.45,ease:'expo.out'}},0.9);
     tl.fromTo('#ec-v',{{opacity:0}},{{opacity:1,duration:0.3}},1.05);
-    tl.fromTo('#ec-b',{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.4,ease:'expo.out'}},1.25);"""
+    tl.fromTo('#ec-b',{{opacity:0,scale:0.6}},{{opacity:1,scale:1,duration:0.5,ease:'back.out(1.8)'}},1.2);"""
 write('endcard.html',scene('endcard',end_css,end_body,end_js))
 
 # ---------------- CAPTIONS ----------------
@@ -352,13 +353,16 @@ root=f"""<!doctype html>
           <video id="hostcut" class="clip" src="assets/video/host_cut.webm" data-start="0" data-duration="{HOST:.3f}" data-media-start="0" data-track-index="4" muted playsinline data-layout-allow-occlusion></video>
         </div>
       </div>
+      <div id="logo-wrap" style="position:absolute;left:858px;top:112px;width:190px;z-index:16">
+        <img id="logo" class="clip" src="assets/mhr-logo.png" alt="MHR Burger" data-start="0" data-duration="{E0:.3f}" data-track-index="5" style="position:relative;width:190px;height:auto">
+      </div>
 {host('hook',0,5.9,2)}
 {host('location',L0,L1,2)}
 {host('dates',D0,D1,2)}
 {host('hours',H0,H1,2)}
 {host('menu',M0,M1,2)}
 {host('parking',P0,P1,2)}
-{host('share',S0,S1,2,z=13)}
+{host('share',S0,S1,2)}
 {host('endcard',E0,END,2,z=20)}
 {host('captions',0,END,3,'captions',z=15)}
 {chr(10).join(sfx)}
@@ -371,6 +375,7 @@ root=f"""<!doctype html>
       tl.fromTo('#sauce-wrap',{{xPercent:100}},{{xPercent:0,duration:0.35,ease:'power3.out'}},{SAU0:.3f});
       tl.to('#sauce-wrap',{{xPercent:-100,duration:0.3,ease:'power3.in'}},{SAU1-0.3:.3f});
 {chr(10).join(zoom)}
+      tl.fromTo('#logo-wrap',{{scale:0.4,rotation:-12,opacity:0}},{{scale:1,rotation:0,opacity:1,duration:0.5,ease:'back.out(2)'}},0.25);
       tl.set('#cut-wrap',{{opacity:0}},0);
       tl.set('#cut-wrap',{{opacity:1}},5.86);
       tl.set('#cut-wrap',{{opacity:0}},{SAU0:.3f});

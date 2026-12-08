@@ -6,7 +6,7 @@
     #root{position:absolute;inset:0;font-family:'PoppinsMHR',Poppins,sans-serif;--blue:#2340C8;--navy:#12226E;--yellow:#FFC531;--ink:#0D1440;}
     .box{display:inline-block;padding:10px 26px 6px;border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
     .shadow{text-shadow:0 4px 0 rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.55)}
-    #sh-btn{position:absolute;left:184px;top:600px;width:640px;height:200px}
+    #sh-btn{position:absolute;left:184px;top:610px;width:640px;height:200px}
     #sh-press{position:absolute;inset:0;border-radius:100px;background:var(--blue);box-shadow:0 18px 40px rgba(0,0,0,.4);border:6px solid #fff;color:#fff;font-weight:900;font-size:110px;line-height:206px;text-align:center}
     #sh-ic{position:absolute;left:60px;top:50px}
     #sh-press span{margin-left:100px}
@@ -14,18 +14,19 @@
   </style>
   <div id="root" data-composition-id="share" data-width="1080" data-height="1920">
     <div id="sh-btn"><div id="sh-press"><svg id="sh-ic" width="96" height="96" viewBox="0 0 24 24"><path fill="#fff" d="M14 4v4C7 9 4 14 3 19c2.5-3.5 6-5.1 11-5.1V18l7-7-7-7z"/></svg><span>SHARE</span></div></div>
-    <div id="sh-sub">ramai-ramai!</div>
+
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo('#sh-btn',{scale:0.3,opacity:0},{scale:1,opacity:1,duration:0.45,ease:'back.out(1.7)'},0);
     tl.set('#sh-press',{scale:1},0);
+    tl.set('#sh-btn',{y:0},0);
+    tl.set('#sh-btn',{y:-80},1.440);
     tl.to('#sh-press',{scale:0.9,duration:0.08,ease:'power2.in'},0.430);
     tl.to('#sh-press',{scale:1,duration:0.3,ease:'back.out(3)'},0.510);
     tl.to('#sh-press',{scale:0.9,duration:0.08,ease:'power2.in'},2.110);
     tl.to('#sh-press',{scale:1,duration:0.3,ease:'back.out(3)'},2.190);
-    tl.fromTo('#sh-sub',{opacity:0,y:30},{opacity:1,y:0,duration:0.35,ease:'expo.out'},2.290);
-    tl.to(['#sh-btn','#sh-sub'],{y:-80,opacity:0,duration:0.22,ease:'power3.in',stagger:0.04},2.690);
+    tl.to('#sh-btn',{scale:0.6,opacity:0,duration:0.22,ease:'power3.in'},2.690);
     window.__timelines["share"] = tl;
   </script>
 </template>

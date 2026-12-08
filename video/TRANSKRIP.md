@@ -14,7 +14,7 @@ Transkrip dibuat dengan Whisper large-v3 (Bahasa Melayu). ~~Dicoret~~ = dibuang 
 - `22.72–23.20` ~~So,~~
 - `23.36–27.08` orang Jelebu, orang tunggu apa lagi? Kita akan bawa 3 menu guys.
 - `27.08–27.24` ~~So guys,~~
-- `27.26–30.30` roti john anti -spin, roti john kambing dan juga roti john big bag.
+- `27.26–30.30` roti john ayam crispy, roti john kambing dan juga roti john big bag.
 - `30.42–30.56` ~~So,~~
 - `30.58–34.54` bila orang Jelebu dah panggil, bang datang Jelebu, datang Kuala Klawang,
 - `34.54–35.24` ~~datang Kuala Klawang,~~
@@ -40,6 +40,6 @@ Transkrip dibuat dengan Whisper large-v3 (Bahasa Melayu). ~~Dicoret~~ = dibuang 
 
 ## Perlu disahkan
 
-- Nama menu: “roti john **anti-spin**”, “**big bag**” – audio kurang jelas.
+- Nama menu: “**big bag**” – audio kurang jelas.
 - “viral **1 di 9**” → ditulis “VIRAL N9”.
 - Bulan **Disember** – hos tak sebut bulan.
