@@ -1,0 +1,42 @@
+<template>
+  <style>
+    @font-face{font-family:'PoppinsMHR';src:url('assets/fonts/Poppins-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'PoppinsMHR';src:url('assets/fonts/Poppins-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'PoppinsMHR';src:url('assets/fonts/Poppins-Black.ttf');font-weight:900}
+    #root{position:absolute;inset:0;font-family:'PoppinsMHR',Poppins,sans-serif;--blue:#2340C8;--navy:#12226E;--yellow:#FFC531;--ink:#0D1440;}
+    .box{display:inline-block;padding:10px 26px 6px;border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+    .shadow{text-shadow:0 4px 0 rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.55)}
+    .hk-full{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.25) 45%,rgba(0,0,0,0) 65%)}
+    .row{position:absolute;left:120px;width:768px;text-align:center}
+    .row span{display:inline-block}
+    .pill{font-weight:800;font-size:34px;letter-spacing:.14em;color:#fff;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.7);padding:8px 26px 4px;border-radius:40px}
+    .big{font-weight:900;font-size:122px;line-height:1;color:#fff;letter-spacing:-.02em}
+    .big2{font-weight:900;font-size:112px;line-height:1.05}
+    .mid{font-weight:900;font-size:76px;color:#fff}
+    #hk-badge{position:absolute;left:610px;top:1000px;width:220px;height:220px;border-radius:50%;background:var(--yellow);color:var(--ink);text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.4);border:6px solid #fff}
+    #hk-badge .b1{font-weight:900;font-size:62px;margin-top:52px;line-height:1}
+    #hk-badge .b2{font-weight:800;font-size:28px;letter-spacing:.06em}
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hk-scrim" class="hk-full"></div>
+    <div id="hk-pill-row" class="row" style="top:300px"><span id="hk-pill" class="pill">MHR BURGER</span></div>
+    <div id="hk-l1-row" class="row" style="top:390px"><span id="hk-l1" class="big shadow">ROTI JOHN</span></div>
+    <div id="hk-l2-row" class="row" style="top:560px"><span id="hk-l2" class="box big2" style="background:var(--yellow);color:var(--ink)">VIRAL N9</span></div>
+    <div id="hk-l3-row" class="row" style="top:740px"><span id="hk-l3a" class="mid shadow">DATANG KE</span></div>
+    <div id="hk-l4-row" class="row" style="top:830px"><span id="hk-l4" class="box big2" style="background:var(--blue);color:#fff">JELEBU!</span></div>
+    <div id="hk-badge"><div class="b1">11–13</div><div class="b2">DISEMBER</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#hk-scrim',{opacity:1},{opacity:1,duration:0.01},0);
+    tl.fromTo('#hk-pill',{opacity:1,y:0},{opacity:1,y:0,duration:0.01},0);
+    tl.fromTo('#hk-l1',{scale:1.18,opacity:1},{scale:1,duration:0.45,ease:'expo.out'},0);
+    tl.fromTo('#hk-l2',{scale:2.2,rotation:-8,opacity:0},{scale:1,rotation:-3,opacity:1,duration:0.38,ease:'back.out(1.6)'},2.300);
+    tl.fromTo('#hk-l3a',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:0.18,ease:'power4.out'},4.380);
+    tl.fromTo('#hk-l4',{scale:2.2,rotation:6,opacity:0},{scale:1,rotation:2,opacity:1,duration:0.38,ease:'back.out(1.6)'},5.210);
+    tl.fromTo('#hk-badge',{scale:0,rotation:-40},{scale:1,rotation:12,duration:0.5,ease:'back.out(2)'},5.380);
+    tl.to(['#hk-l1-row','#hk-l2-row','#hk-pill-row'],{y:-420,opacity:0,duration:0.25,ease:'power3.in',stagger:0.03},5.55);
+    tl.to(['#hk-l3-row','#hk-l4-row','#hk-badge'],{y:-420,opacity:0,duration:0.25,ease:'power3.in',stagger:0.03},5.58);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

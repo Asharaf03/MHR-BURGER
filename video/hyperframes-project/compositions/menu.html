@@ -1,0 +1,40 @@
+<template>
+  <style>
+    @font-face{font-family:'PoppinsMHR';src:url('assets/fonts/Poppins-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'PoppinsMHR';src:url('assets/fonts/Poppins-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'PoppinsMHR';src:url('assets/fonts/Poppins-Black.ttf');font-weight:900}
+    #root{position:absolute;inset:0;font-family:'PoppinsMHR',Poppins,sans-serif;--blue:#2340C8;--navy:#12226E;--yellow:#FFC531;--ink:#0D1440;}
+    .box{display:inline-block;padding:10px 26px 6px;border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+    .shadow{text-shadow:0 4px 0 rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.55)}
+    #mn-scrim{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,0) 75%)}
+    #mn-title-row{position:absolute;left:120px;top:520px;width:768px;text-align:center}
+    #mn-title-row span{display:inline-block;vertical-align:middle}
+    #mn-n{font-weight:900;font-size:150px;line-height:1;color:var(--yellow)}
+    #mn-t{font-weight:900;font-size:120px;line-height:1.05;background:var(--blue);color:#fff}
+    .mrow{position:absolute;left:120px;width:768px;height:126px;border-radius:30px;background:rgba(255,255,255,.96);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+    .num{position:absolute;left:16px;top:16px;width:94px;height:94px;border-radius:24px;background:var(--blue);color:#fff;font-weight:900;font-size:62px;line-height:104px;text-align:center}
+    .mt{position:absolute;left:130px;top:0;line-height:130px;font-size:44px;white-space:nowrap}
+    .rj{font-weight:800;color:#4a5170}
+    .nm{font-weight:900;color:var(--navy)}
+  </style>
+  <div id="root" data-composition-id="menu" data-width="1080" data-height="1920">
+    <div id="mn-scrim"></div>
+    <div id="mn-title-row"><span id="mn-n" class="shadow">3</span> <span id="mn-t" class="box">MENU</span></div>
+      <div id="mn-r0" class="mrow" style="top:720px"><div class="num">1</div><div class="mt"><span class="rj">ROTI JOHN</span> <span class="nm">ANTI-SPIN</span></div></div>
+      <div id="mn-r1" class="mrow" style="top:866px"><div class="num">2</div><div class="mt"><span class="rj">ROTI JOHN</span> <span class="nm">KAMBING</span></div></div>
+      <div id="mn-r2" class="mrow" style="top:1012px"><div class="num">3</div><div class="mt"><span class="rj">ROTI JOHN</span> <span class="nm">BIG BAG</span></div></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#mn-scrim',{opacity:0},{opacity:1,duration:0.3},0);
+    tl.fromTo('#mn-n',{scale:0.2,opacity:0},{scale:1,opacity:1,duration:0.4,ease:'back.out(2)'},0.600);
+    tl.fromTo('#mn-t',{x:120,opacity:0},{x:0,opacity:1,duration:0.4,ease:'expo.out'},0.740);
+    tl.fromTo('#mn-r0',{x:900,opacity:0},{x:0,opacity:1,duration:0.45,ease:'expo.out'},1.300);
+    tl.fromTo('#mn-r1',{x:900,opacity:0},{x:0,opacity:1,duration:0.45,ease:'expo.out'},2.860);
+    tl.fromTo('#mn-r2',{x:900,opacity:0},{x:0,opacity:1,duration:0.45,ease:'expo.out'},3.720);
+    tl.to(['#mn-title-row','#mn-r0','#mn-r1','#mn-r2'],{x:-1000,duration:0.28,ease:'power3.in',stagger:0.03},5.016);
+    tl.to('#mn-scrim',{opacity:0,duration:0.2},5.166);
+    window.__timelines["menu"] = tl;
+  </script>
+</template>

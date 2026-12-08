@@ -1,0 +1,25 @@
+<template>
+  <style>
+    @font-face{font-family:'PoppinsMHR';src:url('assets/fonts/Poppins-SemiBold.ttf');font-weight:600}
+@font-face{font-family:'PoppinsMHR';src:url('assets/fonts/Poppins-ExtraBold.ttf');font-weight:800}
+@font-face{font-family:'PoppinsMHR';src:url('assets/fonts/Poppins-Black.ttf');font-weight:900}
+    #root{position:absolute;inset:0;font-family:'PoppinsMHR',Poppins,sans-serif;--blue:#2340C8;--navy:#12226E;--yellow:#FFC531;--ink:#0D1440;}
+    .box{display:inline-block;padding:10px 26px 6px;border-radius:18px;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+    .shadow{text-shadow:0 4px 0 rgba(0,0,0,.25),0 8px 22px rgba(0,0,0,.55)}
+    #pk-wrap{position:absolute;left:130px;top:600px;width:748px;height:220px;border-radius:34px;background:var(--yellow);box-shadow:0 18px 40px rgba(0,0,0,.35);border:6px solid #fff}
+    #pk-p{position:absolute;left:28px;top:24px;width:160px;height:160px;border-radius:28px;background:var(--blue);color:#fff;font-weight:900;font-size:130px;line-height:176px;text-align:center}
+    #pk-txt{position:absolute;left:214px;top:36px;color:var(--ink)}
+    #pk-txt .a{font-weight:800;font-size:44px;line-height:1.15;letter-spacing:.14em}
+    #pk-txt .b{font-weight:900;font-size:62px;line-height:1.05}
+  </style>
+  <div id="root" data-composition-id="parking" data-width="1080" data-height="1920">
+    <div id="pk-wrap"><div id="pk-p">P</div><div id="pk-txt" data-layout-allow-overlap><div class="a">TAPAK</div><div class="b">SUPER BESAR!</div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#pk-wrap',{scale:0.3,rotation:-14,opacity:0},{scale:1,rotation:-4,opacity:1,duration:0.5,ease:'back.out(1.8)'},0.1);
+    tl.fromTo('#pk-p',{rotation:-90,scale:0},{rotation:0,scale:1,duration:0.45,ease:'back.out(2)'},0.25);
+    tl.to('#pk-wrap',{scale:0.6,opacity:0,duration:0.22,ease:'power3.in'},1.466);
+    window.__timelines["parking"] = tl;
+  </script>
+</template>
